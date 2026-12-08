@@ -49,7 +49,7 @@ function App() {
             }
             const data: Like[] = await response.json()
             setLikes(data)
-        } catch(error) {
+        } catch (error) {
             console.error(error)
             setErrorMessage('Не удалось загрузить лайки')
         } finally {
@@ -63,11 +63,15 @@ function App() {
             <p>App for your music statistics</p>
             <br />
 
-            <button disabled={isLoading} onClick={handleLoadLikes}>{isLoading ? 'Загрузка' : 'Загрузить лайки'}</button>
+            <button disabled={isLoading} onClick={handleLoadLikes}>
+                {isLoading ? 'Загрузка' : 'Загрузить лайки'}
+            </button>
             {errorMessage && <p role="alert">{errorMessage}</p>}
             <p>Загружено лайков: {likes.length}</p>
             <ul>
-                {likes.slice(0, 5).map((like) => <LikeItem key={like.id} like={like}/>)}
+                {likes.slice(0, 5).map((like) => (
+                    <LikeItem key={like.id} like={like} />
+                ))}
             </ul>
 
             <section>
