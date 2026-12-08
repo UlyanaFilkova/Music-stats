@@ -1,19 +1,33 @@
-export interface YandexTrackShort {
-    id: string
-    albumId: string
-    timestamp: string
-}
-
 export interface YandexLikesResponse {
     library: {
         tracks: YandexTrackShort[]
     }
 }
 
+export interface YandexTrackShort {
+    id: string
+    albumId: string
+    timestamp: string
+}
+
 export interface YandexTrack {
     id: string
     title: string
-    artists: { name: string }[]
+    artists: YandexArtist[]
+    durationMs?: number
+    albums: YandexTrackAlbum[]
+    version?: string
+}
+
+export interface YandexArtist {
+    id: number
+    name: string
+}
+
+export interface YandexTrackAlbum {
+    id: number
+    title: string
+    genre?: string
 }
 
 export interface YandexAlbumResponse {
@@ -23,9 +37,10 @@ export interface YandexAlbumResponse {
 }
 
 export interface YandexSimilarResponse {
-    similarTracks?: { title: string }[]
+    track: YandexTrack
+    similarTracks: YandexTrack[]
 }
-
+// history
 export interface YandexHistoryResponse {
     historyTabs?: YandexHistoryTab[] | null
 }
