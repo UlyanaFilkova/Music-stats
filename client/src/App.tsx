@@ -40,7 +40,10 @@ function App() {
             <br />
             <section>
                 <h2>Любимые треки</h2>
-                <p>Выбранный трек: {selectedTrack?.title ?? 'ничего не выбрано'}</p>
+                <p>
+                    Выбранный трек:{' '}
+                    {selectedTrack?.title ?? 'ничего не выбрано'}
+                </p>
                 <ul>
                     {tracks.map((track) => (
                         <TrackItem
